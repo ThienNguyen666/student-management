@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Danh Sách Sinh Viên</title>
+
+<style>
+    body {
+        font-family: sans-serif;
+        padding: 20px;
+    }
+
+    form {
+        margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+        padding: 6px;
+        width: 200px;
+    }
+
+    button {
+        padding: 6px 12px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #f2f2f2;
+    }
+
+    /* Tô đỏ sinh viên < 18 tuổi */
+    .text-danger {
+        background-color: #ffe5e5;
+        color: #c0392b;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Bài 6.1: Form tìm kiếm -->
+<form action="/students" method="GET">
+    <input type="text"
+           name="keyword"
+           placeholder="Nhập tên..."
+           th:value="${param.keyword}" />
+    <button type="submit">Tìm</button>
+</form>
+
+<a href="/students/new">
+    <button type="button">➕ Thêm Mới</button>
+</a>
+
+<h1>Danh Sách Sinh Viên (SSR)</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Họ và Tên</th>
+            <th>Email</th>
+            <th>Tuổi</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <!--  Duyệt danh sách -->
+        <!--  Bài 6.2: tô đỏ nếu age < 18 -->
+        <tr th:each="student : ${dsSinhVien}"
+            th:classappend="${student != null and student.age < 18} ? 'text-danger' : ''">
+
+            <td th:text="${student.id}">ID</td>
+            <td th:text="${student.name}">Tên</td>
+            <td th:text="${student.email}">Email</td>
+            <td th:text="${student.age}">Tuổi</td>
+            <td>
+                  <a th:href="@{/students/{id}(id=${student.id})}">
+                        Xem Chi Tiết
+                  </a>
+            </td>
+        </tr>
+
+        <!-- Bonus: không có kết quả -->
+        <tr th:if="${#lists.isEmpty(dsSinhVien)}">
+            <td colspan="4" style="text-align: center;">
+                Không tìm thấy sinh viên phù hợp
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

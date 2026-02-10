@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Form Sinh Viên</title>
+
+<style>
+    body { font-family: sans-serif; padding: 20px; }
+    label { display: block; margin-top: 10px; }
+    input { padding: 6px; width: 300px; }
+</style>
+</head>
+
+<body>
+
+<h1 th:text="${student.id == null} ? 'Thêm Sinh Viên' : 'Chỉnh Sửa Sinh Viên'"></h1>
+
+<p th:if="${error}" style="color:red; font-weight:bold;">
+    ⚠️ <span th:text="${error}"></span>
+</p>
+
+<form th:action="@{/students}" method="post">
+
+    <!-- QUAN TRỌNG -->
+    <input type="hidden" name="isNew"
+           th:value="${student.id == null}" />
+
+    <label>Mã sinh viên (ID)</label>
+
+    <!-- CREATE -->
+    <input type="text"
+           th:if="${student.id == null}"
+           th:value="${student.id}"
+           name="id"
+           required
+           placeholder="Nhập mã sinh viên..." />
+
+    <!-- UPDATE -->
+    <input type="text"
+           th:if="${student.id != null}"
+           th:value="${student.id}"
+           disabled />
+
+    <input type="hidden"
+           th:if="${student.id != null}"
+           th:value="${student.id}"
+           name="id" />
+
+    <label>Họ tên</label>
+    <input type="text" name="name" th:value="${student.name}" required />
+
+    <label>Email</label>
+    <input type="email" name="email" th:value="${student.email}" required />
+
+    <label>Tuổi</label>
+    <input type="number" name="age" th:value="${student.age}" required />
+
+    <br><br>
+
+    <button type="submit">💾 Lưu</button>
+    <a href="/students">Hủy</a>
+
+</form>
+
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Chi Tiết Sinh Viên</title>
+
+<style>
+    body { font-family: sans-serif; padding: 20px; }
+    p { margin: 8px 0; }
+    a, button { margin-right: 10px; }
+</style>
+</head>
+
+<body>
+
+<h1>Chi Tiết Sinh Viên</h1>
+
+<p><strong>ID:</strong> <span th:text="${student.id}"></span></p>
+<p><strong>Họ tên:</strong> <span th:text="${student.name}"></span></p>
+<p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+<p><strong>Tuổi:</strong> <span th:text="${student.age}"></span></p>
+
+<br>
+
+<a th:href="@{/students/{id}/edit(id=${student.id})}">
+    <button> Chỉnh sửa</button>
+</a>
+
+<form th:action="@{/students/{id}/delete(id=${student.id})}"
+      method="post"
+      style="display:inline;"
+      onsubmit="return confirm('Bạn có chắc chắn muốn xóa sinh viên này?');">
+    <button type="submit"> Xóa</button>
+</form>
+
+<br><br>
+
+<a href="/students"> Quay lại danh sách</a>
+
+</body>
+</html>
