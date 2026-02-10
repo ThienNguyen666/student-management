@@ -165,10 +165,16 @@ docker run -p 8080:8080 student-management
 ## Screenshot
 
 Trang danh sách sinh viên
+![Danh sách sinh viên](screenshots/danhsachsinhvien.jpg)
+
+Trang chi tiết sinh viên
+![Chi tiết sinh viên](screenshots/chitietsinhvien.jpg)
 
 Trang thêm sinh viên
+![Thêm sinh viên](screenshots/themsinhvien.jpg)
 
 Trang chỉnh sửa sinh viên
+![Chỉnh sửa sinh viên](screenshots/chinhsuasinhvien.jpg)
 
 ## Câu Hỏi Lý Thuyết (Tổng Hợp)
 1. Ràng buộc Khóa Chính (Primary Key)
