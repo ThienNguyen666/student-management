@@ -99,7 +99,7 @@ graph LR
 
 ## 🌐 Public URL (Lab 5)
 - **Web Service**:  
-https://student-management.onrender.com  
+https://student-management-83gh.onrender.com/students  
 
 ---
 
